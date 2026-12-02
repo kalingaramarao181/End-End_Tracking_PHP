@@ -85,6 +85,16 @@ if (preg_match('#^/workshops(?:/|$)#', $request)) {
     exit;
 }
 
+if (preg_match('#^/document-check(?:/|$)#', $request)) {
+    require_once __DIR__.'/modules/document_check/routes.php';
+    exit;
+}
+
+if (preg_match('#^/job-agent(?:/|$)#', $request)) {
+    require_once __DIR__.'/modules/job_agent/routes.php';
+    exit;
+}
+
 if (preg_match('#^/resume-match(?:/|$)#', $request)) {
     require_once __DIR__.'/modules/resume_match/routes.php';
     exit;
