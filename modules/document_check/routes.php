@@ -8,11 +8,8 @@ function dcReply($code,$message){http_response_code($code);echo json_encode(['su
 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
 if(!in_array($path,['/document-check/status','/document-check/extract'],true))dcReply(404,'Route not found.');
 $method=$_SERVER['REQUEST_METHOD'];if(($path==='/document-check/status'&&$method!=='GET')||($path==='/document-check/extract'&&$method!=='POST'))dcReply(405,'Method not allowed.');
-$envFile=getenv('DOCUMENT_CHECK_ENV_FILE')?:getenv('JOB_AGENT_ENV_FILE');
-if(!$envFile&&is_file(__DIR__.'/../../config/job_agent.php')){$pointer=require __DIR__.'/../../config/job_agent.php';$envFile=is_array($pointer)?($pointer['env_file']??null):null;}
-$settings=$envFile&&is_readable($envFile)?@parse_ini_file($envFile,false,INI_SCANNER_RAW):[];
-$key=getenv('OPENAI_API_KEY')?:($settings['OPENAI_API_KEY']??'');
-$model=getenv('DOCUMENT_CHECK_MODEL')?:($settings['DOCUMENT_CHECK_MODEL']??($settings['OPENAI_MODEL']??'gpt-4.1-mini'));
+require_once __DIR__.'/settings.php';
+$settings=dcSettings();$key=$settings['key'];$model=$settings['model'];
 if($path==='/document-check/status'){echo json_encode(['data'=>['aiReady'=>strlen($key)>20&&function_exists('curl_init')]]);exit;}
 requirePermission('recruiting','can_create');
 if(strlen($key)<20||!function_exists('curl_init'))dcReply(503,'AI assistance is not configured. Local OCR remains available.');
