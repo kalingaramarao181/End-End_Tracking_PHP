@@ -172,6 +172,11 @@ if (preg_match('#^/workshops(?:/|$)#', $request)) {
 
 
 
+if (preg_match('#^/mobile/(?:ai|push)(?:/|$)#', $request)) {
+    require_once __DIR__.'/modules/mobile/routes.php';
+    exit;
+}
+
 if (preg_match('#^/candidate-fit(?:/|$)#', $request)) {
     require_once __DIR__.'/modules/candidate_fit/routes.php';
     exit;

@@ -1,0 +1,2 @@
+<?php
+return ['url'=>'https://qvkqowsoycddagngnxtb.supabase.co','anon_key'=>'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2a3Fvd3NveWNkZGFnbmdueHRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2NzUzOTQsImV4cCI6MjEwNzI1MTM5NH0._rhDYig2cNXHV3QZmzEbXIezq_7nsWwWXhiRIP2o1C8'];
